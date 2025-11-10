@@ -1,4 +1,4 @@
-# WhatsApp AI Automation System (Python + FastAPI)
+# WhatsApp AI Automation System 
 
 A minimal **WhatsApp AI** solution that:
 1. Receives WhatsApp messages via **Twilio Sandbox** webhook
