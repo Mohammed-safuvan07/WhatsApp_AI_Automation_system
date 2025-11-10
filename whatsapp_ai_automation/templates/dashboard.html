@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WhatsApp Inquiries Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <span class="navbar-brand">WhatsApp AI Dashboard</span>
+  </div>
+</nav>
+
+<div class="container py-4">
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <form class="row g-3" method="get" action="/dashboard">
+        <div class="col-md-4">
+          <label class="form-label">Search</label>
+          <input type="text" class="form-control" name="q" placeholder="message / phone" value="{{ q or '' }}">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Type</label>
+          <select class="form-select" name="type">
+            <option value="" {{ 'selected' if not type }}>All</option>
+            <option value="services" {{ 'selected' if type=='services' }}>Services</option>
+            <option value="pricing" {{ 'selected' if type=='pricing' }}>Pricing</option>
+            <option value="jobs" {{ 'selected' if type=='jobs' }}>Jobs</option>
+            <option value="other" {{ 'selected' if type=='other' }}>Other</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">From</label>
+          <input type="date" class="form-control" name="date_from" value="{{ date_from or '' }}">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">To</label>
+          <input type="date" class="form-control" name="date_to" value="{{ date_to or '' }}">
+        </div>
+        <div class="col-md-1 d-flex align-items-end">
+          <button class="btn btn-primary w-100" type="submit">Filter</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card mt-3 shadow-sm">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h5 class="card-title mb-0">Inquiries</h5>
+        <a class="btn btn-outline-secondary btn-sm" href="/api/inquiries?q={{ q or '' }}&type={{ type or '' }}&date_from={{ date_from or '' }}&date_to={{ date_to or '' }}">
+          Download JSON
+        </a>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-striped table-hover">
+          <thead class="table-dark">
+            <tr>
+              <th>Date</th>
+              <th>Phone</th>
+              <th>Name</th>
+              <th>Type</th>
+              <th>Message</th>
+              <th>Reply</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for d in items %}
+            <tr>
+              <td>{{ d['date'].strftime('%Y-%m-%d %H:%M') if d['date'] else '' }}</td>
+              <td>{{ d.get('phone','') }}</td>
+              <td>{{ d.get('name','') }}</td>
+              <td><span class="badge bg-info text-dark">{{ d.get('type','') }}</span></td>
+              <td style="max-width: 360px">{{ d.get('message','') }}</td>
+              <td style="max-width: 360px">{{ d.get('reply','') }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
